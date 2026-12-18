@@ -1,0 +1,278 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* the script refers to names such as 'Drug A'n, as the default session of SAS Studio permits */
+4          options validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+5
+6          /*Project 1-1: Demographic: Create summary Tables (Reports)*/
+7
+8          /* mock ADRS rows stand in for adrs.xls */
+9          data ads1;
+10         length usubjid $8 trt01a $8 avalc $3 paramcd $6;
+11         infile datalines dlm='|';
+12         input usubjid $ trt01a $ avalc $ paramcd $;
+13         datalines;
+24         ;
+25         run;
+
+NOTE: The data set WORK.ADS1 has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         data ads2;
+28            set ads1(keep = usubjid trt01a avalc paramcd);
+29              where paramcd = "BOR";
+30         run;
+
+NOTE: There were 10 observations read from the data set WORK.ADS1.
+      WHERE paramcd='BOR';
+NOTE: The data set WORK.ADS2 has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+31
+32         data ads3;
+33           set ads2;
+34           output;
+35           trt01a="Total";
+36           output;
+37         run;
+
+NOTE: There were 10 observations read from the data set WORK.ADS2.
+NOTE: The data set WORK.ADS3 has 20 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39
+40         /****AVALC********/
+41         proc freq data=ads3 noprint;
+42         tables AVALC*trt01a / out=Ads4 (rename =(avalc=varr) drop=percent);
+43         run;
+NOTE: There were 20 observations read from the data set WORK.ADS3.
+NOTE: The data set WORK.ADS4 has 14 observations and 3 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45         proc sql noprint;
+46         select count (distinct USUBJID) into :trt1 from ads3 where trt01a = "Drug A" ;
+47         select count (distinct USUBJID) into :trt2 from ads3 where trt01a = "Placebo" ;
+48         select count (distinct USUBJID) into :trt3 from ads3 where trt01a = "Total" ;
+49         %put &=trt1 &=trt2 &=trt3;
+TRT1=       5 TRT2=       5 TRT3=      10
+50         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+51
+52         data ads5;
+53          set ads4;
+54          if trt01a= "Drug A" then denom=&trt1;
+55          if trt01a= "Placebo" then denom=&trt2;
+56          if trt01a= "Total" then denom=&trt3;
+57          Percent=put((count/denom)*100, 7.1);
+58          CP=count||" ("||percent||")";
+59          drop count denom percent;
+60          run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      58:5
+
+NOTE: There were 14 observations read from the data set WORK.ADS4.
+NOTE: The data set WORK.ADS5 has 14 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+61
+62          proc sort data=ads5 out=ads6;
+63          by varr;
+64          run;
+NOTE: There were 14 observations read from the data set WORK.ADS5.
+NOTE: The data set WORK.ADS6 has 14 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66          proc transpose data=ads6 out=ads7 (Rename=('Drug A'n = DrugA) drop=_name_);
+67          by varr;
+68          id Trt01a;
+69          var cp;
+70          run;
+NOTE: The data set WORK.ADS7 has 5 observations and 4 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         data ads8;
+73           set ads7;
+74         if varr="NE" then delete;
+75         if varr= "CR" then ord =1;
+76         if varr= "PR" then ord =2;
+77         if varr= "SD" then ord =3;
+78         if varr= "PD" then ord =4;
+79         run;
+
+NOTE: There were 5 observations read from the data set WORK.ADS7.
+NOTE: The data set WORK.ADS8 has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81         proc sort data=ads8  out=ads9 (drop=ord);
+82         by ord;
+83         run;
+NOTE: There were 4 observations read from the data set WORK.ADS8.
+NOTE: The data set WORK.ADS9 has 4 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         data lb20;
+86         LENGTH varr $ 50;
+87         VARR = "BEST";
+88         run;
+
+NOTE: The data set WORK.LB20 has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+89
+90         data ads10;
+91         LENGTH varr $ 50;
+92         set lb20 ads9 ;
+93         run;
+
+NOTE: There were 1 observations read from the data set WORK.LB20.
+NOTE: There were 4 observations read from the data set WORK.ADS9.
+NOTE: The data set WORK.ADS10 has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+94
+95
+96         data dummy1;
+97         length varr $  50 DrugA $ 22 Placebo $ 22 Total $ 22;
+98         input varr=$ DrugA= Placebo= Total=;
+99         CARDS;
+104        ;;
+105        run;
+
+NOTE: The data set WORK.DUMMY1 has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        data ADS11;
+108        set ads10 dummy1;
+109        run;
+
+NOTE: There were 5 observations read from the data set WORK.ADS10.
+NOTE: There were 4 observations read from the data set WORK.DUMMY1.
+NOTE: The data set WORK.ADS11 has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+110
+111        data ADS12;
+112        set ads11;
+113        if _n_ in (7,8,9) then VARR= "    "||VARR;
+114        run;
+
+NOTE: There were 9 observations read from the data set WORK.ADS11.
+NOTE: The data set WORK.ADS12 has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+115
+116
+117        proc format;
+118        value $fvarrr  'BEST' = "BEST OVERALL RESPONSE (RECIST 1.1, CONFIRMATION OF RESPONSE REQUIRED):"
+119                       'CR' = "COMPLETE RESPONSE (CR)"
+120                      'PR'= "PARTIAL RESPONSE (PR)"
+121        			   'SD' = "STABLE DISEASE (SD)"
+122        			   'PD' = "PROGRESSIVE DISEASE (PD)"
+123        			   'R1' = "UNABLE TO DETERMINE (UTD)"
+124                       '    R2' = "    REASON UTD 1"
+125                       '    R3' = "    REASON UTD 2"
+126                       '    R4' = "    REASON UTD X";
+127        			   run;
+NOTE: Format $FVARRR has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128
+129
+130        DATA ads13;
+131          SET ADS12;
+132          format varr $fvarrr.;
+133           RUN;
+
+NOTE: There were 9 observations read from the data set WORK.ADS12.
+NOTE: The data set WORK.ADS13 has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+134
+135        ods pdf file='project3.pdf';
+136        proc report data=ads13 nowd headline headskip split="@"
+137        style(header)={background=#A9A9A9 foreground=blue}
+138        style(column)={background=#D3D3D3};
+139        column varr ("Number of subjects (%) " DrugA Placebo total);
+140        define varr/"  " width=50 display style=[asis=on];
+141        define DrugA /"DRUG A@(N=%cmpres(&trt1))" width=30 center;
+142        define Placebo /"PLACEBO@(N=%cmpres(&trt2))" width=30 center;
+143        define Total /"TOTAL@(N=%cmpres(&trt3))" width=30 center;
+144
+145        title1 "Best Overall Response per Invistigator";
+146        title2 "All Treated Subjects";
+147        run;
+
+NOTE: There were 9 observations read from the data set WORK.ADS13.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148
+149
+150
+151
+152
+153
+154

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_glucose_over_time",
+  "source_file": "Project4.sas",
+  "source_blob_sha": "e259921a47358d2a14bf88446afe623843511fa5",
+  "source_commit": "2f738fd31c67cc3be717ed5207a36c8802c9b3cf",
+  "notes": "Blood glucose mean (SE) by visit; adlb.xls import replaced by 10 inline rows; ODS PDF path made relative; validvarname=any in autoexec."
+}

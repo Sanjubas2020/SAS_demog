@@ -1,0 +1,21 @@
+                                                   The Jenner System               04:36 Friday, December 18, 2026     1
+
+ID        num_of_months  avg_checking  avg_saving
+-------------------------------------------------
+A                     3           150          20
+B                     2           250          25
+C                     1             .           .
+
+                          Detail listing of account state ('CA', 'NY')  Run Date:  01JAN2020                           2
+                                                                                   04:36 Friday, December 18, 2026
+                                                age >18    tranyear 2016
+
+                                                                        Last_
+                                                                        tran_
+                                          name    age    Balance         Date
+
+                                          Ann      40      1200     15MAR2016
+                                          Bob      30       300     20JUN2016
+                                                         =======
+                                                           1500
+

@@ -1,0 +1,328 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* the script refers to names such as 'Drug A'n, as the default session of SAS Studio permits */
+4          options validvarname=any;
+NOTE: Option VALIDVARNAME changed to ANY.
+5
+6          /*Project 1-1: Demographic: Create summary Tables (Reports)*/
+7
+8          /* mock ADAE rows stand in for ADae.xls */
+9          data adae1;
+10         length usubjid $8 aebodsys $30 aedecod $30 aetoxgr $2 saffl $1 trta $20;
+11         infile datalines dlm='|';
+12         input usubjid $ aebodsys $ aedecod $ aetoxgr $ saffl $ trta $;
+13         datalines;
+24         ;
+25         run;
+
+NOTE: The data set WORK.ADAE1 has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26
+27         proc contents data=adae1;
+28         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         data adae2;
+31            set adae1(keep = usubjid aebodsys aetoxgr saffl trta);
+32              where saffl = 'Y';
+33         run;
+
+NOTE: There were 9 observations read from the data set WORK.ADAE1.
+      WHERE saffl='Y';
+NOTE: The data set WORK.ADAE2 has 9 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+34
+35         proc sort data=adae2 out=adae3 (drop=saffl);
+36         by usubjid aebodsys aetoxgr;
+37         run;
+NOTE: There were 9 observations read from the data set WORK.ADAE2.
+NOTE: The data set WORK.ADAE3 has 9 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39
+40         data adae4;
+41           set adae3;
+42           by usubjid aebodsys;
+43           if last.aebodsys;
+44           run;
+
+NOTE: There were 9 observations read from the data set WORK.ADAE3.
+NOTE: The data set WORK.ADAE4 has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46
+47         /***************aebodsys*******/
+48
+49         proc freq data=adae2 noprint;
+50         tables aebodsys*trta / out=bsys1 (drop=percent);
+51         run;
+NOTE: There were 9 observations read from the data set WORK.ADAE2.
+NOTE: The data set WORK.BSYS1 has 5 observations and 3 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52
+53          proc sort data=bsys1 out=bsys2;
+54          by aebodsys;
+55          run;
+NOTE: There were 5 observations read from the data set WORK.BSYS1.
+NOTE: The data set WORK.BSYS2 has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57          proc transpose data=bsys2 out=bsys3 (drop=_label_ _name_);
+58          by aebodsys;
+59          id Trta;
+60          var count;
+61          run;
+NOTE: The data set WORK.BSYS3 has 3 observations and 3 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63
+64         data ds1;
+65         set bsys3 (rename=(aebodsys=aedecod));
+66         run;
+
+NOTE: There were 3 observations read from the data set WORK.BSYS3.
+NOTE: The data set WORK.DS1 has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+67
+68
+69         /************Aedecod********/
+70
+71
+72         data cod1;
+73            set adae1(keep = usubjid aedecod aetoxgr saffl trta);
+74              where saffl = 'Y';
+75         run;
+
+NOTE: There were 9 observations read from the data set WORK.ADAE1.
+      WHERE saffl='Y';
+NOTE: The data set WORK.COD1 has 9 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+76
+77         proc sort data=cod1 out=cod2 (drop=saffl);
+78         by usubjid aedecod aetoxgr;
+79         run;
+NOTE: There were 9 observations read from the data set WORK.COD1.
+NOTE: The data set WORK.COD2 has 9 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81
+82         data cod3;
+83           set cod2;
+84           by usubjid aedecod;
+85           if last.aedecod;
+86           run;
+
+NOTE: There were 9 observations read from the data set WORK.COD2.
+NOTE: The data set WORK.COD3 has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87
+88
+89         proc freq data=cod1 noprint;
+90         tables aedecod*trta / out=cod6(drop=percent);
+91         run;
+NOTE: There were 9 observations read from the data set WORK.COD1.
+NOTE: The data set WORK.COD6 has 8 observations and 3 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93          proc sort data=cod6 out=cod7;
+94          by aedecod;
+95          run;
+NOTE: There were 8 observations read from the data set WORK.COD6.
+NOTE: The data set WORK.COD7 has 8 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96
+97          proc transpose data=cod6 out= cod7 (drop=_label_ _name_);
+98          by aedecod;
+99          id Trta;
+100         var count;
+101         run;
+NOTE: The data set WORK.COD7 has 5 observations and 3 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+102
+103
+104        data ds2;
+105        set cod7;
+106        run;
+
+NOTE: There were 5 observations read from the data set WORK.COD7.
+NOTE: The data set WORK.DS2 has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+107
+108
+109        data task2;
+110        set ds1 ds2;
+111        run;
+
+NOTE: There were 3 observations read from the data set WORK.DS1.
+NOTE: There were 5 observations read from the data set WORK.DS2.
+NOTE: The data set WORK.TASK2 has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+112
+113        proc sort data=task2 out=task3;
+114        by aedecod 'Active Drug A'n;
+115        run;
+NOTE: There were 8 observations read from the data set WORK.TASK2.
+NOTE: The data set WORK.TASK3 has 8 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116
+117        proc sql noprint;
+118        select count (distinct USUBJID) into :trt1 from cod1 where trta = "Active Drug A" ;
+119        select count (distinct USUBJID) into :trt2 from cod1 where trta = "Placebo" ;
+120        %put &=trt1 &=trt2;
+TRT1=       4 TRT2=       4
+121        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+122
+123        data task4;
+124         set task3;
+125         pdruga= 'Active Drug A'n/28;
+126         pplacebo= Placebo/27;
+127         if 'Active Drug A'n  = . then 'Active Drug A'n =0;
+128         if Placebo = . then Placebo =0;
+129         if pPlacebo = . then pPlacebo =0;
+130         if Pdruga = . then Pdruga =0;
+131         format pPlacebo pdruga 10.1;
+132         run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      2 at 125:26   1 at 126:19
+
+NOTE: There were 8 observations read from the data set WORK.TASK3.
+NOTE: The data set WORK.TASK4 has 8 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+133
+134        data task5;
+135          set task4;
+136          place='Active Drug A'n ||" ("||pdruga||")";
+137          tra=placebo ||" ("||pplacebo||")";
+138          drop 'Active Drug A'n Placebo pdruga pplacebo;
+139          run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      136:34   137:7   137:23
+
+NOTE: There were 8 observations read from the data set WORK.TASK4.
+NOTE: The data set WORK.TASK5 has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140
+141        data task5;
+142          set task4;
+143          place='Active Drug A'n ||" ("||pdruga||")";
+144          tra=placebo ||" ("||pplacebo||")";
+145          drop 'Active Drug A'n Placebo pdruga pplacebo;
+146          format Placebo pdruga 10.1;
+147          run;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      143:34   144:7   144:23
+
+NOTE: There were 8 observations read from the data set WORK.TASK4.
+NOTE: The data set WORK.TASK5 has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+148
+149
+150        ods pdf file='project2.pdf';
+151        proc report data=task5 nowd headline headskip split="@"
+152        style(header)={background=#A9A9A9 foreground=blue}
+153        style(column)={background=#D3D3D3};
+154        define aedecod/"system Organ class (%) @ Preferred Term (%)"  width=50 CENTER;
+155        define place/"Placebo @ (N= %cmpres(&trt1.))"  width=50 CENTER ;
+156        define tra / "Treatnet Group A @ (N=%cmpres(&trt2))" width=30 center ;
+157        title1 "Safety Population";
+158        run;
+
+NOTE: There were 8 observations read from the data set WORK.TASK5.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+159
+160
