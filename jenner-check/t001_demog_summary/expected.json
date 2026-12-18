@@ -1,0 +1,23 @@
+{
+  "_captured_at": "2026-12-18T04:37:34.922198Z",
+  "_captured_run_id": "r_a19728b2e5b64639b8936da9135fe330",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.ADSL1 has 10 observations and 11 variables.",
+    "NOTE: There were 10 observations read from the data set WORK.ADSL1.",
+    "NOTE: The data set WORK.ADSL2 has 10 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Multiple lengths were specified for the variable _name_ by input data set(s). This can cause truncation of data.",
+      "Multiple lengths were specified for the variable _name_ by input data set(s). This can cause truncation of data.",
+      "The variable ord in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

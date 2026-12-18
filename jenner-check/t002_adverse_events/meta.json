@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_adverse_events",
+  "source_file": "Project2.sas",
+  "source_blob_sha": "56eb03b7ac5e0d18fe6a6f4db5ebf05b2eadee7c",
+  "source_commit": "2f738fd31c67cc3be717ed5207a36c8802c9b3cf",
+  "notes": "Adverse-event table by body system and term; ADae.xls import replaced by 10 inline rows; ODS PDF path made relative; validvarname=any in autoexec."
+}

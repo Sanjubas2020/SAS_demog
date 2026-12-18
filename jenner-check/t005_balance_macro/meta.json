@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_balance_macro",
+  "source_file": "Project5.sas",
+  "source_blob_sha": "21c66f9b7b6f61a22f6689edcb65eac389ab668b",
+  "source_commit": "2f738fd31c67cc3be717ed5207a36c8802c9b3cf",
+  "notes": "Account balance PROC SQL and %rang macro; aaa.xlsx import replaced by 5 inline rows; script otherwise unchanged."
+}

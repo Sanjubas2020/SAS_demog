@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_demog_summary",
+  "source_file": "Project1.sas",
+  "source_blob_sha": "01b745da87fe211bcfc855f1ea3f733824532d17",
+  "source_commit": "2f738fd31c67cc3be717ed5207a36c8802c9b3cf",
+  "notes": "Demographic summary table; ADSL.xls import replaced by 10 inline rows; ODS PDF path made relative; validvarname=any in autoexec."
+}

@@ -1,0 +1,67 @@
+                                                   The Jenner System               04:37 Friday, December 18, 2026     1
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : aval
+
+                                AVISITN_2      trt01a              Mean         Std Dev
+                                -------------------------------------------------------
+                                Week 1         Drug A         5.2500000       0.2121320
+
+                                               Placebo        5.1000000       0.1414214
+
+                                Week 4         Drug A         5.9000000       0.1414214
+
+                                               Placebo        5.7500000       0.2121320
+
+                                Week 8         Drug A         5.5000000               .
+
+                                               Placebo        5.7000000               .
+                                -------------------------------------------------------
+
+
+                                                   The Jenner System               04:37 Friday, December 18, 2026     2
+
+                                    Obs    AVISITN_2    trt01a     _mean       _std
+
+                                      1                            5.520    0.34254
+                                      2                 Drug A     5.560    0.35071
+                                      3                 Placebo    5.480    0.37014
+                                      4     Week 1                 5.175    0.17078
+                                      5     Week 1      Drug A     5.250    0.21213
+                                      6     Week 1      Placebo    5.100    0.14142
+                                      7     Week 4                 5.825    0.17078
+                                      8     Week 4      Drug A     5.900    0.14142
+                                      9     Week 4      Placebo    5.750    0.21213
+                                     10     Week 8                 5.600    0.14142
+                                     11     Week 8      Drug A     5.500     .
+                                     12     Week 8      Placebo    5.700     .
+
+
+                                        Summary of Blood Glucose Level over time                                       3
+                                                                                   04:37 Friday, December 18, 2026
+                                                   Safety Population
+
+                        Test Day                         Treatment                           N
+           --------------------------------------------------------------------------------------------------
+
+                         Week 1                            Drug A                            2
+                         Week 1                           Placebo                            2
+                         Week 4                            Drug A                            2
+                         Week 4                           Placebo                            2
+                         Week 8                            Drug A                            1
+                         Week 8                           Placebo                            1
+
+                                        Summary of Blood Glucose Level over time                                       4
+                                                                                   04:37 Friday, December 18, 2026
+                                                   Safety Population
+
+                                                       Mean (SE)
+                                             ------------------------------
+
+                                                         5.175 ( 3.66)
+                                                          5.25 ( 3.71)
+                                                         5.825 ( 4.12)
+                                                           5.9 ( 4.17)
+                                                           5.6 ( 5.60)
+                                                           5.5 ( 5.50)

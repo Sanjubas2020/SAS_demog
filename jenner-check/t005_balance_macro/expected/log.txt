@@ -1,0 +1,108 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*Project 5A: Demographic: Create summary Tables (Reports)*/
+5
+6
+7          data balance;
+8          input ID $ month $ checking saving;
+9          datalines;
+16         ;
+17         run;
+
+NOTE: The data set WORK.BALANCE has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         proc sql;
+20         select id, count (id) as num_of_months, avg (checking) as avg_checking, avg (saving) as avg_saving
+21         from balance
+22         group by id;
+23         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+24
+25
+26
+27         /* mock account rows stand in for aaa.xlsx */
+28         data aa1;
+29         length name $10 state $2;
+30         infile datalines dlm='|';
+31         input name $ state $ birthday :date9. Balance Last_tran_Date :date9.;
+32         format birthday last_tran_date date9.;
+33         datalines;
+39         ;
+40         run;
+
+NOTE: The data set WORK.AA1 has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42
+43
+44         options symbolgen mprint;
+45         %MACRO RANG (stat=, age=, date=);
+46         title1 "Detail listing of account state &stat.  Run Date:  &sysdate9. ";
+47         title2 "age &age.    tranyear &date";
+48         data aa2;
+49         set aa1;
+50         where state in &stat. and year (last_tran_date)= &date.;
+51          age=round(yrdif(birthday, today()),1);
+52          if age &age.;
+53          run;
+54
+55         proc print data=aa2 (drop=state) noobs;
+56         var name age Balance Last_tran_Date;
+57         sum balance;
+58         run;
+59         %MEND rang;
+60
+61         %rang (stat=('CA', 'NY'), age=>18, date=2016)
+SYMBOLGEN:  Macro variable STAT resolves to ('CA', 'NY')
+SYMBOLGEN:  Macro variable SYSDATE9 resolves to 01JAN2020
+MPRINT(RANG):   title1 "Detail listing of account state ('CA', 'NY')  Run Date:  01JAN2020 ";
+SYMBOLGEN:  Macro variable AGE resolves to >18
+SYMBOLGEN:  Macro variable DATE resolves to 2016
+MPRINT(RANG):   title2 "age >18    tranyear 2016";
+MPRINT(RANG):   data aa2;
+MPRINT(RANG):   set aa1;
+SYMBOLGEN:  Macro variable STAT resolves to ('CA', 'NY')
+SYMBOLGEN:  Macro variable DATE resolves to 2016
+MPRINT(RANG):   where state in ('CA', 'NY') and year (last_tran_date)= 2016;
+MPRINT(RANG):   age=round(yrdif(birthday, today()),1);
+SYMBOLGEN:  Macro variable AGE resolves to >18
+MPRINT(RANG):   if age >18;
+MPRINT(RANG):   run;
+
+NOTE: There were 3 observations read from the data set WORK.AA1.
+      WHERE state in ('CA', 'NY') and (YEAR(last_tran_date)=2016);
+NOTE: The data set WORK.AA2 has 2 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+MPRINT(RANG):   proc print data=aa2 (drop=state) noobs;
+MPRINT(RANG):   var name age Balance Last_tran_Date;
+MPRINT(RANG):   sum balance;
+MPRINT(RANG):   run;
+
+NOTE: There were 2 observations read from the data set WORK.AA2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63
+64

@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_country_split",
+  "source_file": "country.sas",
+  "source_blob_sha": "c145d2e438901a3b99634ac657776a1337b13040",
+  "source_commit": "2f738fd31c67cc3be717ed5207a36c8802c9b3cf",
+  "notes": "%a macro splitting a table by country; country.xlsx import replaced by 5 inline rows; script otherwise unchanged."
+}

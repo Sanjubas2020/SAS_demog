@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_best_response",
+  "source_file": "Project3.sas",
+  "source_blob_sha": "782c8a5e6d9e4621897e4da1741fe029b210423b",
+  "source_commit": "2f738fd31c67cc3be717ed5207a36c8802c9b3cf",
+  "notes": "Best overall response table; adrs.xls import replaced by 10 inline rows; ODS PDF path made relative; validvarname=any in autoexec."
+}

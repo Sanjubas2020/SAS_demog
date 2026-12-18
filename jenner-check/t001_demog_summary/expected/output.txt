@@ -1,0 +1,113 @@
+                                                   The Jenner System               04:37 Friday, December 18, 2026     1
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Age
+
+                               N
+                 trt01a      Obs     N            Mean         Std Dev         Minimum         Maximum
+                 -------------------------------------------------------------------------------------
+                 Drug A        5     5      53.8000000      15.3525242      34.0000000      71.0000000
+
+                 Placebo       5     5      53.2000000      18.2948080      29.0000000      73.0000000
+
+                 Total        10    10      53.5000000      15.9251722      29.0000000      73.0000000
+                 -------------------------------------------------------------------------------------
+
+
+                                                   The Jenner System               04:37 Friday, December 18, 2026     2
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : pltcnt
+
+                               N
+                 trt01a      Obs     N            Mean         Std Dev         Minimum         Maximum
+                 -------------------------------------------------------------------------------------
+                 Drug A        5     5     247.0000000      49.9499750     180.0000000     310.0000000
+
+                 Placebo       5     5     259.0000000      38.4707681     205.0000000     300.0000000
+
+                 Total        10    10     253.0000000      42.5049017     180.0000000     310.0000000
+                 -------------------------------------------------------------------------------------
+
+
+                                    Demographic and Baseline characteristics summary                                   3
+                                                                                   04:37 Friday, December 18, 2026
+                                                All Randomized Subjects
+
+                                                           DRUG A                         PLACEBO
+                                                           (N=5)                           (N=5)
+           --------------------------------------------------------------------------------------------------
+
+           AGE
+               N                                               5                               5
+               MEAN                                          54                              53
+               MIN , MAX                                   34,71                           29,73
+               STANDARD DEVIATION                            15                              18
+
+           AGE CATEGORIZATION
+               <65                                            3 (   60.0)                     3 (   60.0)
+               >=65                                           2 (   40.0)                     2 (   40.0)
+               NOT REPORTED
+
+           GENDER (%)
+               Male                                           3 (   60.0)                     2 (   40.0)
+               Female                                         2 (   40.0)                     3 (   60.0)
+               NOT REPORTED
+
+           RACE  (%)
+               Black                                          1 (   20.0)                     1 (   20.0)
+               Other                                          1 (   20.0)                     1 (   20.0)
+               NOT REPORTED
+
+               Ethnic
+               Hispanic                                       1 (   20.0)                    0 (  000.0)
+           NOT HISPANIC/LATINO                                4 (   80.0)                     5 (  100.0)
+               NOT REPORTED
+
+               PLATELET COUNT
+               N                                               5                               5
+           MEAN                                              **                              **
+               MIN, MAX                                    **,**                           **,**
+               STANDARD DEVIATION                            50                              38
+
+                                    Demographic and Baseline characteristics summary                                   4
+                                                                                   04:37 Friday, December 18, 2026
+                                                All Randomized Subjects
+
+                                                         TOTAL
+                                                         (N=10)
+                                             ------------------------------
+
+
+                                                            10
+                                                           54
+                                                         29,73
+                                                           16
+
+
+                                                            6 (   60.0)
+                                                            4 (   40.0)
+
+
+
+                                                            5 (   50.0)
+                                                            5 (   50.0)
+
+
+
+                                                            2 (   20.0)
+                                                            2 (   20.0)
+
+
+
+                                                            1 (   10.0)
+                                                            9 (   90.0)
+
+
+
+                                                            10
+                                                           **
+                                                         **,**
+                                                           43

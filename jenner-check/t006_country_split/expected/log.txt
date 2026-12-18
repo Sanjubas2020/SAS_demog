@@ -1,0 +1,144 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock rows stand in for country.xlsx */
+5          data ct;
+6          length country $12;
+7          input country $ pop;
+8          datalines;
+14         ;
+15         run;
+
+NOTE: The data set WORK.CT has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17
+18
+19         options symbolgen mlogic mprint;
+20         %macro a(input=,input1=,output=);
+21         proc sql;
+22         create table &input1. as
+23         select count(distinct(country)) as counts from &input.;
+24         quit;
+25
+26         data _null_;
+27         set &input1.;
+28         call symputx('n',counts);
+29         run;
+30
+31         proc sql;
+32         select distinct(country) into:cc1-:cc&n.  from &input.;
+33         quit;
+34
+35         %do i=1 %to &n.;
+36         data &output._&i. ;
+37         set &input.;
+38         where country="&cc&i";
+39         run;
+40         %end;
+41         %mend;
+42
+43         %a(input=ct,input1=aa,output=ds);
+MLOGIC(A):  Beginning execution.
+MLOGIC(A):  Parameter INPUT has value ct
+MLOGIC(A):  Parameter INPUT1 has value aa
+MLOGIC(A):  Parameter OUTPUT has value ds
+MPRINT(A):   proc sql;
+SYMBOLGEN:  Macro variable INPUT1 resolves to aa
+SYMBOLGEN:  Macro variable INPUT resolves to ct
+MPRINT(A):   create table aa as select count(distinct(country)) as counts from ct;
+MPRINT(A):   quit;
+NOTE: Table WORK.AA created, with 1 rows and 1 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+MPRINT(A):   data _null_;
+SYMBOLGEN:  Macro variable INPUT1 resolves to aa
+MPRINT(A):   set aa;
+MPRINT(A):   call symputx('n',counts);
+MPRINT(A):   run;
+
+NOTE: There were 1 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+MPRINT(A):   proc sql;
+SYMBOLGEN:  Macro variable N resolves to 3
+SYMBOLGEN:  Macro variable INPUT resolves to ct
+MPRINT(A):   select distinct(country) into:cc1-:cc3 from ct;
+MPRINT(A):   quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+SYMBOLGEN:  Macro variable N resolves to 3
+SYMBOLGEN:  Macro variable N resolves to 3
+MLOGIC(A):  %DO loop beginning; index variable I; start value is 1; stop value is 3; by value is 1.
+SYMBOLGEN:  Macro variable OUTPUT resolves to ds
+SYMBOLGEN:  Macro variable I resolves to 1
+SYMBOLGEN:  Macro variable INPUT resolves to ct
+SYMBOLGEN:  Macro variable I resolves to 1
+SYMBOLGEN:  Macro variable CC1 resolves to Brazil
+MLOGIC(A):  %DO loop index variable I is now 2; loop will iterate again.
+SYMBOLGEN:  Macro variable OUTPUT resolves to ds
+SYMBOLGEN:  Macro variable I resolves to 2
+SYMBOLGEN:  Macro variable INPUT resolves to ct
+SYMBOLGEN:  Macro variable I resolves to 2
+SYMBOLGEN:  Macro variable CC2 resolves to India
+MLOGIC(A):  %DO loop index variable I is now 3; loop will iterate again.
+SYMBOLGEN:  Macro variable OUTPUT resolves to ds
+SYMBOLGEN:  Macro variable I resolves to 3
+SYMBOLGEN:  Macro variable INPUT resolves to ct
+SYMBOLGEN:  Macro variable I resolves to 3
+SYMBOLGEN:  Macro variable CC3 resolves to Kenya
+MLOGIC(A):  %DO loop index variable I is now 4; loop will not iterate again.
+MPRINT(A):   data ds_1 ;
+MPRINT(A):   set ct;
+MPRINT(A):   where country="Brazil";
+MPRINT(A):   run;
+
+NOTE: There were 2 observations read from the data set WORK.CT.
+      WHERE country='Brazil';
+NOTE: The data set WORK.DS_1 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+MPRINT(A):   data ds_2 ;
+MPRINT(A):   set ct;
+MPRINT(A):   where country="India";
+MPRINT(A):   run;
+
+NOTE: There were 2 observations read from the data set WORK.CT.
+      WHERE country='India';
+NOTE: The data set WORK.DS_2 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+MPRINT(A):   data ds_3 ;
+MPRINT(A):   set ct;
+MPRINT(A):   where country="Kenya";
+MPRINT(A):   run;
+
+NOTE: There were 1 observations read from the data set WORK.CT.
+      WHERE country='Kenya';
+NOTE: The data set WORK.DS_3 has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+MLOGIC(A):  Ending execution.

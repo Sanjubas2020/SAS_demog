@@ -1,0 +1,68 @@
+                                                   The Jenner System               04:37 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.ADAE1             Observations          10
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/18/2026 04:37:10    Observation Length    91
+                          Last Modified        12/18/2026 04:37:10    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    89
+Filename            /tmp/work/r_fdd9671f03ee4894b3a84f2fe8a8f269/work/0b3c2e90-5bd0-4ce1-a8ce-953051d2aa6d/adae1.parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        16548022
+Access Permission   rw-r--r--
+File Size (bytes)   4730
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                              #    Variable    Type    Len
+
+                                              2    aebodsys    Char     30
+                                              3    aedecod     Char     30
+                                              4    aetoxgr     Char      2
+                                              5    saffl       Char      1
+                                              6    trta        Char     20
+                                              1    usubjid     Char      8
+
+
+                                                   Safety Population               04:37 Friday, December 18, 2026     2
+
+                      system Organ class (%)                                      Placebo
+                         Preferred Term (%)                                        (N= 4)
+         ------------------------------------------------------------------------------------------------------
+
+                             Dizziness                                             1 (0.0357142857)
+                          Gastrointestinal                                         2 (0.0714285714)
+                              Headache                                             2 (0.0714285714)
+                               Nausea                                              1 (0.0357142857)
+                           Nervous system                                          3 (0.1071428571)
+                                Rash                                               0 (           0)
+                                Skin                                               0 (           0)
+                              Vomiting                                             1 (0.0357142857)
+
+                                                   Safety Population               04:37 Friday, December 18, 2026     3
+
+                                                   Treatnet Group A
+                                                          (N=4)
+                                             ------------------------------
+
+                                                         1 ( 0.037037037)
+                                                         1 ( 0.037037037)
+                                                         1 ( 0.037037037)
+                                                         1 ( 0.037037037)
+                                                         2 (0.0740740741)
+                                                         1 ( 0.037037037)
+                                                         1 ( 0.037037037)
+                                                         0 (           0)
